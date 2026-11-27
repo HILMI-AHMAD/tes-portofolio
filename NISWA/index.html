@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lovina — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="floating-heart heart-one">♥</div>
+    <div class="floating-heart heart-two">♡</div>
+
+    <section class="auth-card" id="auth-card">
+      <div class="illustration-panel">
+        <div class="brand"><span class="brand-icon">♥</span> Lovina</div>
+        <div class="balloon" aria-hidden="true">
+          <div class="balloon-heart">♥</div>
+          <span class="balloon-rope rope-left"></span>
+          <span class="balloon-rope rope-right"></span>
+          <span class="balloon-basket"></span>
+        </div>
+        <div class="cloud cloud-left"></div>
+        <div class="cloud cloud-right"></div>
+        <p class="illustration-caption">A little closer to someone special.</p>
+      </div>
+
+      <div class="form-panel">
+        <section class="auth-view active" id="login-view">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h1>Sign In</h1>
+          <p class="subheading">Masuk ke akun Lovina kamu.</p>
+
+          <form id="login-form">
+            <label for="login-username">Username</label>
+            <div class="input-wrap"><span>♙</span><input id="login-username" name="username" type="text" placeholder="Masukkan username" autocomplete="username" required></div>
+
+            <label for="login-password">Password</label>
+            <div class="input-wrap"><span>♧</span><input id="login-password" name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required><button class="password-toggle" type="button" data-toggle="login-password" aria-label="Tampilkan password">◉</button></div>
+
+            <div class="form-options">
+              <label class="remember"><input type="checkbox" id="remember-me"> <span>Remember me</span></label>
+              <button class="text-button" type="button" id="forgot-button">Lupa password?</button>
+            </div>
+            <p class="form-message" id="login-message" aria-live="polite"></p>
+            <button class="primary-button" type="submit">Sign In <span>→</span></button>
+          </form>
+          <p class="switch-copy">Belum punya akun? <button class="text-button strong" type="button" data-show="register">Register</button></p>
+        </section>
+
+        <section class="auth-view" id="register-view">
+          <p class="eyebrow">JOIN LOVINA</p>
+          <h1>Create Account</h1>
+          <p class="subheading">Buat akun untuk memulai cerita barumu.</p>
+
+          <form id="register-form">
+            <label for="register-name">Nama lengkap</label>
+            <div class="input-wrap"><span>♙</span><input id="register-name" name="name" type="text" placeholder="Nama lengkap" autocomplete="name" required></div>
+
+            <label for="register-username">Username</label>
+            <div class="input-wrap"><span>@</span><input id="register-username" name="username" type="text" placeholder="Buat username" autocomplete="username" minlength="3" required></div>
+
+            <label for="register-password">Password</label>
+            <div class="input-wrap"><span>♧</span><input id="register-password" name="password" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password" minlength="6" required><button class="password-toggle" type="button" data-toggle="register-password" aria-label="Tampilkan password">◉</button></div>
+
+            <label for="confirm-password">Konfirmasi password</label>
+            <div class="input-wrap"><span>♧</span><input id="confirm-password" name="confirmPassword" type="password" placeholder="Ulangi password" autocomplete="new-password" required></div>
+
+            <p class="form-message" id="register-message" aria-live="polite"></p>
+            <button class="primary-button" type="submit">Create Account <span>→</span></button>
+          </form>
+          <p class="switch-copy">Sudah punya akun? <button class="text-button strong" type="button" data-show="login">Sign In</button></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard-view" hidden>
+      <header class="dashboard-header">
+        <div class="brand"><span class="brand-icon">♥</span> Lovina</div>
+        <div class="header-actions">
+          <span class="header-greeting" id="header-greeting">Hi!</span>
+          <button class="logout-button" id="logout-button">Log out</button>
+        </div>
+      </header>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-button active" type="button" data-page="home-page"><span>⌂</span> Home</button>
+        <button class="nav-button" type="button" data-page="profile-page"><span>♙</span> My Profile</button>
+      </nav>
+
+      <section class="dashboard-page active" id="home-page">
+        <div class="welcome-banner">
+          <div class="welcome-copy">
+            <p class="eyebrow light">YOUR LOVINA SPACE</p>
+            <h1>Welcome, <span id="welcome-name">there</span>!</h1>
+            <p>Temukan koneksi baru dan mulai cerita yang menyenangkan.</p>
+            <button class="banner-button" type="button" data-page="profile-page">Lengkapi profil <span>→</span></button>
+          </div>
+          <div class="banner-heart">♥</div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR ACCOUNT</p><h2>Overview</h2></div>
+          <span class="status-pill"><i></i> Account active</span>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="mini-card">
+            <span class="mini-icon">♙</span>
+            <h3>My Profile</h3>
+            <p>Atur informasi diri agar orang lain bisa mengenalmu.</p>
+            <button class="card-link" type="button" data-page="profile-page">Edit profile →</button>
+          </article>
+          <article class="mini-card">
+            <span class="mini-icon">♡</span>
+            <h3>Discover</h3>
+            <p>Temukan orang baru dan mulai berkenalan.</p>
+            <span class="coming-soon">Coming soon</span>
+          </article>
+          <article class="mini-card">
+            <span class="mini-icon">✉</span>
+            <h3>Messages</h3>
+            <p>Ruang untuk percakapan yang bermakna.</p>
+            <span class="coming-soon">Coming soon</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-page" id="profile-page">
+        <div class="profile-heading">
+          <div><p class="eyebrow">GET TO KNOW YOU</p><h1>My Profile</h1><p class="subheading">Lengkapi informasi agar profilmu lebih personal.</p></div>
+          <span class="profile-tag">Personal information</span>
+        </div>
+
+        <div class="profile-layout">
+          <aside class="profile-preview-card">
+            <div class="avatar-large" id="profile-avatar">
+              <span id="avatar-initial">♥</span>
+              <img id="avatar-image" alt="Foto profil" hidden>
+            </div>
+            <h2 id="preview-name">Nama Pengguna</h2>
+            <p class="preview-username" id="preview-username">@username</p>
+            <p class="preview-location" id="preview-location">＋ Tambahkan lokasi</p>
+            <p class="preview-bio" id="preview-bio">Ceritakan sedikit tentang dirimu...</p>
+            <div class="preview-age" id="preview-age">Umur belum diisi</div>
+          </aside>
+
+          <div class="profile-form-card">
+            <form id="profile-form">
+              <div class="form-card-title"><h2>Edit informasi</h2><p>Informasi ini bisa kamu perbarui kapan saja.</p></div>
+              <label for="profile-photo">Foto profil</label>
+              <input class="file-input" id="profile-photo" type="file" accept="image/*">
+              <p class="field-hint">Pilih foto dari perangkatmu (maksimal 2 MB).</p>
+
+              <div class="profile-fields">
+                <div><label for="profile-name">Nama lengkap</label><input id="profile-name" type="text" maxlength="60" placeholder="Nama lengkap" required></div>
+                <div><label for="profile-age">Umur</label><input id="profile-age" type="number" min="18" max="100" placeholder="Minimal 18 tahun"></div>
+                <div class="full-field"><label for="profile-location">Lokasi</label><input id="profile-location" type="text" maxlength="80" placeholder="Contoh: Bandung, Indonesia"></div>
+                <div class="full-field"><label for="profile-bio">Deskripsi diri</label><textarea id="profile-bio" rows="4" maxlength="300" placeholder="Ceritakan hobi, kesukaan, atau sedikit tentang dirimu..."></textarea><span class="field-hint">Maksimal 300 karakter.</span></div>
+              </div>
+              <p class="form-message" id="profile-message" aria-live="polite"></p>
+              <div class="profile-actions"><button class="secondary-button" type="button" id="cancel-profile">Batal</button><button class="primary-button save-profile" type="submit">Simpan perubahan <span>✓</span></button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+    <footer>Made with <span>♥</span> by Lovina</footer>
+  </main>
+</body>
+</html>
